@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Raza Calculator | Laboratory Factor Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+:root {
+    --primary-color: #4a6bff;
+    --secondary-color: #3a56d4;
+    --accent-color: #ff6b6b;
+    --dark-color: #2c3e50;
+    --light-color: #f8f9fa;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+    --border-radius: 16px;
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--dark-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    perspective: 1000px;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 500px;
+    transform-style: preserve-3d;
+}
+
+.card-3d {
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: var(--transition);
+    animation: float 6s ease-in-out infinite;
+}
+
+.card-inner {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: 0 20px 40px var(--shadow-color);
+    transform-style: preserve-3d;
+    transition: var(--transition);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 25px;
+    transform: translateZ(40px);
+}
+
+.card-header h1 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.contact-info {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    transform-style: preserve-3d;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-color);
+    transform: translateZ(30px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    transform-style: preserve-3d;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 5px 15px rgba(74, 107, 255, 0.2);
+    transform: translateY(-3px) translateZ(20px);
+}
+
+.results-3d {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+    transform-style: preserve-3d;
+}
+
+.result-box {
+    flex: 1;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(74, 107, 255, 0.3);
+    transform: translateZ(30px);
+    transition: var(--transition);
+}
+
+.result-box span {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    opacity: 0.9;
+}
+
+.result-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    transform-style: preserve-3d;
+}
+
+.btn-3d {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transform-style: preserve-3d;
+}
+
+.btn-3d:active {
+    transform: translateY(2px) translateZ(10px);
+}
+
+#calculate-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    box-shadow: 0 5px 15px rgba(74, 107, 255, 0.4);
+}
+
+#reset-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+.card-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: white;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    transform: translateZ(20px);
+}
+
+/* 3D Animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotateX(0deg) rotateY(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotateX(2deg) rotateY(2deg);
+    }
+}
+
+/* Result animation */
+.result-pop {
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1) translateZ(30px); }
+    50% { transform: scale(1.1) translateZ(40px); }
+    100% { transform: scale(1) translateZ(30px); }
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+    .card-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .input-group input {
+        padding: 12px;
+    }
+    
+    .results-3d {
+        flex-direction: column;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .btn-3d {
+        padding: 12px;
+    }
+}
+
+/* Offline Indicator */
+.offline-notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    display: none;
+    z-index: 100;
+}
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 3D Floating Card -->
+        <div class="card-3d">
+            <div class="card-inner">
+                <header class="card-header">
+                    <h1><i class="fas fa-flask"></i> Raza Laboratory Calculator</h1>
+                    <p class="contact-info">Created by Asif Raza Abbasi</p>
+                </header>
+
+                <div class="calculator-section">
+                    <div class="input-group">
+                        <label for="bts-value"><i class="fas fa-vial-circle-check"></i> Control Value</label>
+                        <input type="number" id="bts-value" placeholder="Enter control value" step="0.01">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="roch-value"><i class="fas fa-vial-virus"></i> Test Value</label>
+                        <input type="number" id="roch-value" placeholder="Enter test value" step="0.01">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="current-factor"><i class="fas fa-percentage"></i> Current Factor</label>
+                        <input type="number" id="current-factor" placeholder="Enter current factor" step="0.01">
+                    </div>
+
+                    <div class="results-3d">
+                        <div class="result-box">
+                            <span>New Factor</span>
+                            <div id="new-factor" class="result-value">0.00</div>
+                        </div>
+                        <div class="result-box">
+                            <span>Bias %</span>
+                            <div id="bias-percent" class="result-value">0.00</div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="calculate-btn" class="btn-3d">
+                            <i class="fas fa-calculator"></i> Calculate
+                        </button>
+                        <button id="reset-btn" class="btn-3d">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="card-footer">
+            <p>Laboratory Tool | Works Online</p>
+            <p>Contact: +92 03103033379</p>
+        </footer>
+    </div>
+
+    <script>
+// DOM Elements
+const btsInput = document.getElementById('bts-value');
+const rochInput = document.getElementById('roch-value');
+const factorInput = document.getElementById('current-factor');
+const newFactorDisplay = document.getElementById('new-factor');
+const biasDisplay = document.getElementById('bias-percent');
+const calculateBtn = document.getElementById('calculate-btn');
+const resetBtn = document.getElementById('reset-btn');
+const card3d = document.querySelector('.card-3d');
+
+// 3D Card Effect
+let mouseX = 0;
+let mouseY = 0;
+let rotateY = 0;
+let rotateX = 0;
+
+const handleMouseMove = (e) => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    
+    rotateY = mouseX * 15;
+    rotateX = mouseY * -15;
+    
+    card3d.style.transform = `
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+    `;
+};
+
+// Touch events for mobile
+const handleTouchMove = (e) => {
+    const touch = e.touches[0];
+    mouseX = (touch.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (touch.clientY / window.innerHeight - 0.5) * 2;
+    
+    rotateY = mouseX * 10;
+    rotateX = mouseY * -10;
+    
+    card3d.style.transform = `
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+    `;
+};
+
+// Add event listeners
+window.addEventListener('mousemove', handleMouseMove);
+window.addEventListener('touchmove', handleTouchMove);
+
+// Calculate function
+function calculateFactors() {
+    const bts = parseFloat(btsInput.value) || 0;
+    const roch = parseFloat(rochInput.value) || 0;
+    const factor = parseFloat(factorInput.value) || 0;
+
+    // Calculate new factor
+    const newFactor = (roch / bts) * factor;
+    newFactorDisplay.textContent = isNaN(newFactor) ? '0.00' : newFactor.toFixed(2);
+
+    // Calculate bias %
+    const bias = ((roch - bts) / bts) * 100;
+    biasDisplay.textContent = isNaN(bias) ? '0.00' : bias.toFixed(2);
+
+    // Add animation
+    newFactorDisplay.classList.add('result-pop');
+    biasDisplay.classList.add('result-pop');
+    setTimeout(() => {
+        newFactorDisplay.classList.remove('result-pop');
+        biasDisplay.classList.remove('result-pop');
+    }, 300);
+}
+
+// Reset function
+function resetCalculator() {
+    btsInput.value = '';
+    rochInput.value = '';
+    factorInput.value = '';
+    newFactorDisplay.textContent = '0.00';
+    biasDisplay.textContent = '0.00';
+}
+
+// Event listeners
+calculateBtn.addEventListener('click', calculateFactors);
+resetBtn.addEventListener('click', resetCalculator);
+
+// Input field events
+[btsInput, rochInput, factorInput].forEach(input => {
+    input.addEventListener('input', calculateFactors);
+});
+
+// Check offline status
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+
+function updateOnlineStatus() {
+    const offlineNotice = document.createElement('div');
+    offlineNotice.className = 'offline-notice';
+    offlineNotice.textContent = 'You are currently offline';
+    
+    if (!navigator.onLine) {
+        document.body.appendChild(offlineNotice);
+        setTimeout(() => {
+            offlineNotice.style.display = 'block';
+        }, 100);
+    } else {
+        const notice = document.querySelector('.offline-notice');
+        if (notice) {
+            notice.style.display = 'none';
+            setTimeout(() => {
+                notice.remove();
+            }, 500);
+        }
+    }
+}
+
+// Initial check
+updateOnlineStatus();
+    </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
